@@ -116,7 +116,7 @@ const wettbewerbeData = [
       <h5><span>Anwärter B Mädchen:</span></h5>
       <p><span>Platz 1 – Eva Engelhorn</span></p>
 
-      <h5><span>Anwärter B Mädchen:</span></h5>
+      <h5><span>Anwärter C Mädchen:</span></h5>
       <p><span>Platz 4 – Melina Lehmann</span></p>
     `,
     coverImage: "images/wettbewerbe/Eva_und_Melina.jpeg",
@@ -124,6 +124,49 @@ const wettbewerbeData = [
       "images/wettbewerbe/Eva_Engelhorn_1Platz.jpeg",
       "images/wettbewerbe/Melina_Lehmann.jpeg",
    
+    ],
+  },
+  {
+    id: "Joachim-Edel-Pokal 2026",
+    title: "Joachim-Edel-Pokal 2026",
+    date: "28.11.2026",
+    description: `
+      <h4><span>Unsere Ergebnisse:</span></h4>
+
+      <h5><span>Pre Advanced Mädchen:</span></h5>
+      <p><span>Platz 1 – Conny Li</span></p>
+
+      <h5><span>Novice U10 Mädchen:</span></h5>
+      <p><span>Platz 2 – Élise Reiser</span></p>
+
+      <h5><span>Anwärter Mädchen:</span></h5>
+      <p><span>Platz 4 – Melina Lehmann</span></p>
+    `,
+    coverImage: "images/wettbewerbe/EliseundConny1.jpeg",
+    gallery: [
+      "images/wettbewerbe/Conny.jpeg",
+      "images/wettbewerbe/Elise.jpeg",
+   
+    ],
+  },
+  {
+    id: "Skate Celje/Slowenien 2026",
+    title: "Skate Celje/Slowenien 2026",
+    date: "29.11.2026",
+    description: `
+      <h4><span>Unsere Ergebnisse:</span></h4>
+
+      <h5><span>Advanced Novice Men:</span></h5>
+      <p><span>Platz 4 – Leo Zhou</span></p>
+
+      <h5><span>Advanced Novice Women:</span></h5>
+      <p><span>Platz 9 – Liliana Bloch</span></p>
+      <p><span>Platz 13 – Shirley Scheffler</span></p>
+      <p><span>Platz 21 – Sophia Solz</span></p>
+    `,
+    coverImage: "",
+    gallery: [
+         
     ],
   },
 ];
