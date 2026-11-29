@@ -116,7 +116,7 @@ const wettbewerbeData = [
       <h5><span>Anwärter B Mädchen:</span></h5>
       <p><span>Platz 1 – Eva Engelhorn</span></p>
 
-      <h5><span>Anwärter B Mädchen:</span></h5>
+      <h5><span>Anwärter C Mädchen:</span></h5>
       <p><span>Platz 4 – Melina Lehmann</span></p>
     `,
     coverImage: "images/wettbewerbe/Eva_und_Melina.jpeg",
@@ -147,6 +147,26 @@ const wettbewerbeData = [
       "images/wettbewerbe/Conny.jpeg",
       "images/wettbewerbe/Elise.jpeg",
    
+    ],
+  },
+  {
+    id: "Skate Celje/Slowenien 2026",
+    title: "Skate Celje/Slowenien 2026",
+    date: "29.11.2026",
+    description: `
+      <h4><span>Unsere Ergebnisse:</span></h4>
+
+      <h5><span>Advanced Novice Men:</span></h5>
+      <p><span>Platz 4 – Leo Zhou</span></p>
+
+      <h5><span>Advanced Novice Women:</span></h5>
+      <p><span>Platz 9 – Liliana Bloch</span></p>
+      <p><span>Platz 13 – Shirley Scheffler</span></p>
+      <p><span>Platz 21 – Sophia Solz</span></p>
+    `,
+    coverImage: "",
+    gallery: [
+         
     ],
   },
 ];
