@@ -35,8 +35,7 @@ const ARCHIVE_NEWS_LIST = [
 
     <p>In der schnellsten Klasse der Leistungsklasse 1 gingen fünf
     Mannheimer ins Rennen. Zwei Podiumsplätze konnten gebucht werden. Hier ging es
-    auf 500m und 1000 m auf den Eisring. <span
-    style='mso-spacerun:yes'> </span>Platz eins und somit Gesamtsieger wurde Valentin
+    auf 500m und 1000 m auf den Eisring. Platz eins und somit Gesamtsieger wurde Valentin
     Stark. Er gewann souverän alle seine Rennen und nahm auch noch eine neue
     Bestzeit auf 1000 m mit. Dritter und somit Bronze erhielt Sean McConnell, der
     mit seiner Saisonbestzeit von 49.676 Sekunden die 50 Sekunden Schallmauer
