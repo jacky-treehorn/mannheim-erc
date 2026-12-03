@@ -1,5 +1,61 @@
 const ARCHIVE_NEWS_LIST = [
   {
+    title: "REGIO CUP OBERSTDORF - Oberstdorf, Germany - 28 November 2026",
+    date: "03.12.2026",
+    url: "https://shorttrackonline.info/compresult.php?comp=4819",
+    text: `<p>Erneut zeigte das Team des Mannheimer ERC mit Ihren Trainern
+    Gundi Pawasserat, Jenny Ehrhard und Konstantin Aravidis, eine großartige
+    Leistung in allen Leistungsklassen. Das besondere an der
+    Leistungsklasseneinteilung ist, dass das Alter eigentlich keine Rolle spielt,
+    nur die vorher bereits gefahrene Bestzeit. Also auch jung gegen alt und groß
+    gegen klein. </p>
+
+    <p>In der Leistungsklasse 4 gingen zum ersten Mal, außerhalb
+    der eigenen Halle in Mannheim, die Geschwister Liz und Niklas Krüger auf ein
+    Rennen. Die Aufregung war groß aber die ersten Erfolge lassen sich sehen.
+    Jeweils ein dritter Platz in den Einzelrennen konnte erreicht werden. Gesamt
+    wurden Liz vierte und Niklas fünfter, wobei er auf beiden Strecken 222 m und
+    333 m neue Bestzeiten fuhr. </p>
+
+    <p>In der Leistungsklasse 3 gingen fünf Mannheimer an den
+    Start, hier gab es auch die ersten Podiumsplätze. Matteo Grey erlief sich neue
+    Bestzeiten auf 333 und 500 Meter und ging mit Platz zwei und somit der Silber
+    Medaille in die Siegerehrung. Die weiteren Plätze im Feld von 14 Teilnehmern,
+    gingen an Nuria Ankenbauer Platz fünf und zwei Bestzeiten auf 333 und 500
+    Meter, Mattis Arlt Platz 6 lief ebenfalls zwei neue Bestzeiten. Kim Kletti kam
+    auf Rang 7 mit einer neuen Bestzeit auf 333m. Maksim Leontev lief ebenfalls schnelle
+    Rennen und kam auf Platz 11. </p>
+
+    <p>In der Leistungsklasse 2 wurden die Strecken länger und das
+    Feld rückte enger zusammen, somit konnten großartige Wettkämpfe auf dem Eis
+    ausgetragen werden. Hier waren vier Mannheimer am Sart und konnten einige
+    Bestzeiten mit nach Hause nehmen. Amitis Roth auf Platz 7 mit einer neuen Zeit
+    auf 777 m. Knapp dahinter Leni Arlt auf Platz 8 mit zwei neuen Zeiten auf 500m
+    und 777 m. Anna Arlt auf Platz 10 und Mirja Bluhm aus Platz 11. </p>
+
+    <p>In der schnellsten Klasse der Leistungsklasse 1 gingen fünf
+    Mannheimer ins Rennen. Zwei Podiumsplätze konnten gebucht werden. Hier ging es
+    auf 500m und 1000 m auf den Eisring. Platz eins und somit Gesamtsieger wurde Valentin
+    Stark. Er gewann souverän alle seine Rennen und nahm auch noch eine neue
+    Bestzeit auf 1000 m mit. Dritter und somit Bronze erhielt Sean McConnell, der
+    mit seiner Saisonbestzeit von 49.676 Sekunden die 50 Sekunden Schallmauer
+    durchbrochen hat. Sebastian Bertsch der seit längerer Zeit mal wieder einen
+    externen Wettkampf bestritt, kam mit einer neuen Bestzeit auf Platz 8. Nadine
+    Pawasserat schlug sich super als schnellste der Mannheimer Mädels mit Platz 9. Eins
+    der Highlights kam von Gundi Pawasserat, sie stellte einen neuen Weltrekord 500
+    m in der Altersklasse 60-64 Masters Senior auf mit 51.683 Sekunden.</p>
+
+    <p>Aber auch sonst waren die Mannheimer gut vertreten, Timekeeping,
+    Starter und zwei Schiedsrichter kamen ebenfalls vom MERC. </p>
+    
+    <div class="about-image">
+      <img
+        src="images/eisschnelllauf/GruppenbildOberstdorf20261128.jpeg"
+        alt="Gruppenbild Oberstdorf Podest"
+      />
+    </div>`
+  },
+  {
     title: "2. Deutschland-Pokal Short Track in Rostock (07./08.11.2026)",
     date: "09.11.2026",
     url: "https://shorttrackonline.info/compresult.php?comp=4728",
