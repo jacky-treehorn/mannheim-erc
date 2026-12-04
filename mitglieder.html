@@ -1571,7 +1571,6 @@
             }
           }
           formData.set("data", JSON.stringify(data, null, 2));
-          console.log(formData.get("data"));
           const msg = document.getElementById("stTeilnahmeFormResponseMessage");
           if (btn !== null){
             btn.disabled = true;
@@ -1581,7 +1580,7 @@
 
           try {
             const response = await fetch(
-              "http://127.0.0.1:5000/api/stWettkampfTeilnahme",
+              "https://merc-online.de/cgi-bin/apiMain.py/api/stWettkampfTeilnahme",
               {
                 method: "POST",
                 body: formData,
