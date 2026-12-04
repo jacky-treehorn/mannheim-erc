@@ -223,7 +223,10 @@ try:
             with open(stTeilnahmeFullPath, "w") as f:
                 json.dump(stWettkampfTeilnahme, f, indent = 4)
             out = send_email_with_attachment(
-                "ST Wettkampfsplanung", json.dumps(stWettkampfTeilnahme, indent = 4), explicitToField="rastapopoulis@hotmail.com")
+                "ST Wettkampfsplanung",
+                "Siehe Anhang",
+                fileNameFilePathDict={stTeilnahmeFileName:stTeilnahmeFullPath},
+                explicitToField="rastapopoulis@hotmail.com")
             if out:
                 return jsonify({"success": True, "message": "ST Teilnahme aktualisiert"}), 200
             return jsonify({"success": False, "error": "Unbekannt"}), 400
