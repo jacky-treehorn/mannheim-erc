@@ -223,7 +223,7 @@ try:
                 json.dump(stWettkampfTeilnahme, f, indent = 4)
             out = send_email_with_attachment(
                 "ST Wettkampfsplanung",
-                json.dumps(stWettkampfTeilnahme),
+                json.dumps(stWettkampfTeilnahme, indent = 4),
                 explicitToField="rastapopoulis@hotmail.com")
             if out:
                 return jsonify({"success": True, "message": "ST Teilnahme aktualisiert"}), 200
