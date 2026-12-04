@@ -737,6 +737,79 @@
             </div>
           </div>
 
+          <div id="stWettkampfTeilnahme" class="section" style="display: none">
+            <form id="stWettkampfTeilnahme-form" novalidate>
+              <div id="stWettkampfTeilnahme-container" class="container">
+                <div class="section-header">
+                  <h2>Shorttrack Wettkampfteilnahme</h2>
+                  <h4 id="stWettkampfTeilnahme-user">Teilnehmer</h4>
+                </div>
+                <div class="trainerTimes-row">
+                  <div class="trainerTimes-input-group">
+                    <label for="wk1">Wettkampf 1</label>
+                    <div class="trainerTimes-input-wrapper">
+                      <input type="checkbox" name="wk1" required />
+                    </div>
+                  </div>
+                  <div class="trainerTimes-input-group">
+                    <label for="wk2">Wettkampf 2</label>
+                    <div class="trainerTimes-input-wrapper">
+                      <input type="checkbox" name="wk2" required />
+                    </div>
+                  </div>
+                </div>
+                <div class="trainerTimes-row">
+                  <div class="trainerTimes-input-group">
+                    <label for="wk3">Wettkampf 3</label>
+                    <div class="trainerTimes-input-wrapper">
+                      <input type="checkbox" name="wk3" required />
+                    </div>
+                  </div>
+                  <div class="trainerTimes-input-group">
+                    <label for="wk4">Wettkampf 4</label>
+                    <div class="trainerTimes-input-wrapper">
+                      <input type="checkbox" name="wk4" required />
+                    </div>
+                  </div>
+                </div>
+                <div class="trainerTimes-row">
+                  <div class="trainerTimes-input-group">
+                    <label for="wk5">Wettkampf 5</label>
+                    <div class="trainerTimes-input-wrapper">
+                      <input type="checkbox" name="wk5" required />
+                    </div>
+                  </div>
+                  <div class="trainerTimes-input-group">
+                    <label for="wk6">Wettkampf 6</label>
+                    <div class="trainerTimes-input-wrapper">
+                      <input type="checkbox" name="wk6" required />
+                    </div>
+                  </div>
+                </div>
+                <div class="trainerTimes-row">
+                  <div class="trainerTimes-input-group">
+                    <label for="wk7">Wettkampf 7</label>
+                    <div class="trainerTimes-input-wrapper">
+                      <input type="checkbox" name="wk7" required />
+                    </div>
+                  </div>
+                  <div class="trainerTimes-input-group">
+                    <label for="wk8">Wettkampf 8</label>
+                    <div class="trainerTimes-input-wrapper">
+                      <input type="checkbox" name="wk8" required />
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="form-footer">
+                <button type="submit" class="btn-submit">
+                  <span>Absenden</span>
+                </button>
+              </div>
+            </form>
+            <div id="stTeilnahmeFormResponseMessage"></div>
+          </div>
+
           <div id="trainerTimes-wrapper" class="section" style="display: none">
             <form id="trainerTimes-form" novalidate>
               <div id="trainerTimes-container" class="container">
@@ -1044,7 +1117,41 @@
         }
       }
 
+      const st_logins = {
+        siri:819898,
+        idnug:819898,
+        tlraanna:819898,
+        ittelkannina:819898,
+        enidan:819898,
+        ajrim:819898,
+        ajit:819898,
+        ailam:819898,
+        sitima:819898,
+        airun:819898,
+        inel:819898,
+        enirual:819898,
+        onuj:819898,
+        zil:819898,
+        kuona:819898,
+        ssufotto:819898,
+        tlranaitsirhc:819898,
+        naes:819898,
+        naitsabes:819898,
+        nitnelav:819898,
+        luap:819898,
+        miskam:819898,
+        dhaf:819898,
+        salkin:819898,
+        oettam:819898,
+        ekul:819898,
+        notna:819898,
+        sittam:819898,
+        mik:819898,
+        dranoel:819898,
+      };
       const userNameField = document.getElementById("username");
+      const trainerTimesWrapper = document.getElementById("trainerTimes-wrapper");
+      const stWettkampfTeilnahmeWrapper = document.getElementById("stWettkampfTeilnahme");
       async function checkLoginCookie() {
         // 0: Fresh login
         // 1: Valid
@@ -1065,8 +1172,10 @@
             decodeURIComponent(cookieValue).split("|");
           if (cookieUser !== null) userNameField.value = cookieUser;
           if (cookieUser !== null && cookieUser === "admin") {
-            document.getElementById("trainerTimes-wrapper").style.display =
-              "block";
+            trainerTimesWrapper.style.display = "block";
+          }
+          if (cookieUser !== null && cookieUser in st_logins){
+            stWettkampfTeilnahmeWrapper.style.display = "block";
           }
           const params = new URLSearchParams({
             expiry: expiry,
@@ -1101,11 +1210,12 @@
       }
 
       // Login Logic
-      const logins = {
+      let logins = {
         admin: 819898,
         "mitglied-kl": 307216,
         "mitglied-sl": 159624,
       };
+      logins = {...logins, ...st_logins};
       const loginForm = document.getElementById("login-form");
       const loginSection = document.getElementById("login-section");
       const memberArea = document.getElementById("member-area");
@@ -1138,9 +1248,10 @@
                 loginSection.style.display = "none";
                 memberArea.classList.add("active");
                 if (userName === "admin") {
-                  document.getElementById(
-                    "trainerTimes-wrapper",
-                  ).style.display = "block";
+                  trainerTimesWrapper.style.display = "block";
+                }
+                if (userName in st_logins){
+                  stWettkampfTeilnahmeWrapper.style.display = "block";
                 }
                 createLoginCookie(userName);
               } else {
@@ -1161,6 +1272,8 @@
           userNameField.style.backgroundColor = "";
           memberArea.classList.remove("active");
           loginSection.style.display = "block";
+          trainerTimesWrapper.style.display = "none";
+          stWettkampfTeilnahmeWrapper.style.display = "none";
           if (loginForm) loginForm.reset();
           window.scrollTo({ top: 0, behavior: "smooth" });
         });
@@ -1431,6 +1544,65 @@
         doc.output("blob", { filename: fileName });
         doc.save(fileName);
       }
+      document.
+        getElementById("stWettkampfTeilnahme-form").
+        addEventListener("submit", async (e) => {
+          e.preventDefault();
+          let uname = userNameField.value;
+          const formData = new FormData();
+          formData.set("user", uname);
+          const data = {};
+          const elements = e.currentTarget.elements;
+          let btn = null;
+          for (const field of elements) {
+            if (field.type === "submit"){
+              btn = field;
+              continue;
+            }
+            if (
+              field.tagName === "BUTTON"
+            ){
+              continue;
+            }
+            if (field.type === "checkbox"){
+              const value = field.checked;
+              const name = field.name;
+              data[name] = value;
+            }
+          }
+          formData.set("data", JSON.stringify(data, null, 2));
+          console.log(formData.get("data"));
+          const msg = document.getElementById("stTeilnahmeFormResponseMessage");
+          if (btn !== null){
+            btn.disabled = true;
+          }
+          msg.style.color = "black";
+          msg.innerText = "Sending...";
+
+          try {
+            const response = await fetch(
+              "http://127.0.0.1:5000/api/stWettkampfTeilnahme",
+              {
+                method: "POST",
+                body: formData,
+              },
+            );
+            const result = await response.json();
+
+            if (response.ok) {
+              msg.innerText = "Teilnahme eingereicht.";
+            } else {
+              throw new Error(result.error || "Server error");
+            }
+          } catch (err) {
+            console.error("Debug:", err);
+            msg.innerText = "Error: " + err.message;
+          } finally {
+            if (btn !== null){
+              btn.disabled = false;
+            }
+          }
+        })
       document
         .getElementById("trainerTimes-form")
         .addEventListener("submit", function (e) {

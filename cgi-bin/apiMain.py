@@ -13,8 +13,11 @@ try:
     from wsgiref.handlers import CGIHandler
 
     LOCK_FILE = os.path.join(os.path.dirname(__file__), "tanList.json.lock")
+    LOCK_FILE_ST = os.path.join(os.path.dirname(__file__), "stTeilnahme.json.lock")
     LOCK_FILE_WAIT_TIME = 5.0
     LOCK_FILE_ERROR_MSG = "Sperrdatei noch belegt!"
+    stTeilnahmeFileName = "stTeilnahme.json"
+    stTeilnahmeFullPath = os.path.join(os.path.dirname(__file__), stTeilnahmeFileName)
     tanListFileName = "tanList.json"
     tanListFullPath = os.path.join(os.path.dirname(__file__), tanListFileName)
     tanDictEmailKey = "tanDictEmailKey"
@@ -50,6 +53,17 @@ try:
         waitTime = 0.0
         lockObtainedCleanly = True
         while os.path.exists(LOCK_FILE):
+            time.sleep(0.1)
+            waitTime += 0.1
+            if waitTime >= LOCK_FILE_WAIT_TIME:
+                lockObtainedCleanly = False
+                break;
+        return lockObtainedCleanly
+
+    def getStTeilnahmeLockFile() -> bool:
+        waitTime = 0.0
+        lockObtainedCleanly = True
+        while os.path.exists(LOCK_FILE_ST):
             time.sleep(0.1)
             waitTime += 0.1
             if waitTime >= LOCK_FILE_WAIT_TIME:
@@ -175,6 +189,50 @@ try:
     @app.route('/api/generateNewTanList', methods=["GET"])
     def generateTanList() -> typing.Tuple[typing.Dict[str, typing.Union[str, bool]], int]:
         return _generateTanListAndAssign()
+
+    @app.route('/api/stWettkampfTeilnahme', methods=['POST'])
+    def processStTeilnahme() -> typing.Tuple[typing.Dict[str, typing.Union[str, bool]], int]:
+        lockObtained = getStTeilnahmeLockFile()
+        try:
+            assert lockObtained, LOCK_FILE_ERROR_MSG
+            with open(LOCK_FILE_ST, 'w') as f:
+                f.write("locked")
+            user = request.form.get("user", None)
+            assert user is not None, "Keine Angabe zum Benutzer"
+            assert isinstance(user, str), "'user' muss von Typ string sein"
+            data = request.form.get("data", None)
+            assert data is not None, "Attribut 'data' nicht gefunden"
+            data = json.loads(data)
+            print(data)
+            assert isinstance(data, dict), "Umwandlung data in dict fehlgeschlagen"
+            stWettkampfTeilnahme = {}
+            if os.path.exists(stTeilnahmeFullPath):
+                with open(stTeilnahmeFullPath, "r") as f:
+                    stWettkampfTeilnahme = json.load(f)
+            for wk in data.keys():
+                if wk not in stWettkampfTeilnahme:
+                    stWettkampfTeilnahme[wk] = []
+            for wk, trueOrFalse in data.items():
+                if trueOrFalse:
+                    if user in stWettkampfTeilnahme[wk]:
+                        continue
+                    stWettkampfTeilnahme[wk].append(user)
+                    continue
+                while user in stWettkampfTeilnahme[wk]:
+                    stWettkampfTeilnahme[wk].remove(user)
+            with open(stTeilnahmeFullPath, "w") as f:
+                json.dump(stWettkampfTeilnahme, f, indent = 4)
+            out = send_email_with_attachment(
+                "ST Wettkampfsplanung", json.dumps(stWettkampfTeilnahme, indent = 4), explicitToField="rastapopoulis@hotmail.com")
+            if out:
+                return jsonify({"success": True, "message": "ST Teilnahme aktualisiert"}), 200
+            return jsonify({"success": False, "error": "Unbekannt"}), 400
+        except Exception as e:
+            print(e)
+            return jsonify({"success": False, "error": str(e)}), 500
+        finally:            
+            if os.path.exists(LOCK_FILE_ST):
+                os.remove(LOCK_FILE_ST)
 
     @app.route('/api/submit', methods=['POST', 'OPTIONS'])
     def submit_form() -> typing.Tuple[typing.Dict[str, typing.Union[str, bool]], int]:
