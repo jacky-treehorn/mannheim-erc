@@ -203,7 +203,6 @@ try:
             data = request.form.get("data", None)
             assert data is not None, "Attribut 'data' nicht gefunden"
             data = json.loads(data)
-            print(data)
             assert isinstance(data, dict), "Umwandlung data in dict fehlgeschlagen"
             stWettkampfTeilnahme = {}
             if os.path.exists(stTeilnahmeFullPath):
@@ -224,8 +223,7 @@ try:
                 json.dump(stWettkampfTeilnahme, f, indent = 4)
             out = send_email_with_attachment(
                 "ST Wettkampfsplanung",
-                "Siehe Anhang",
-                fileNameFilePathDict={stTeilnahmeFileName:stTeilnahmeFullPath},
+                json.dumps(stWettkampfTeilnahme),
                 explicitToField="rastapopoulis@hotmail.com")
             if out:
                 return jsonify({"success": True, "message": "ST Teilnahme aktualisiert"}), 200
