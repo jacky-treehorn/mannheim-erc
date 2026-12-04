@@ -190,7 +190,7 @@ try:
     def generateTanList() -> typing.Tuple[typing.Dict[str, typing.Union[str, bool]], int]:
         return _generateTanListAndAssign()
 
-    @app.route('/api/stWettkampfTeilnahme', methods=['POST'])
+    @app.route('/api/stWettkampfTeilnahme', methods=['POST', 'OPTIONS'])
     def processStTeilnahme() -> typing.Tuple[typing.Dict[str, typing.Union[str, bool]], int]:
         lockObtained = getStTeilnahmeLockFile()
         try:
