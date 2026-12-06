@@ -570,7 +570,10 @@ function isValidIBAN(iban) {
   return checksum === 1 ? 0 : checksum;
 }
 // (async () => {
-//   let sampleJsonString = "Any text here";
-//   let out = convertString(sampleJsonString);
-//   console.log(out);
+//   const str = "Any text here";
+//   for (let i = 0; i < str.length; i += 3){
+//     let sampleJsonString = str.slice(i, i + 3);
+//     let out = convertString(sampleJsonString);
+//     console.log(sampleJsonString+": "+out);
+//   }
 // })();

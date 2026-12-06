@@ -32,6 +32,39 @@ try:
     app = Flask(__name__)
     # CORS(app, resources={r"/*": {"origins": "https://merc-online.de"}})
 
+    stTeilnahmeUserMap = {
+        "siri":"Iris Ludwig-Nemeth",
+        "idnug": "Gundi Pawasserat",
+        "tlraanna":"Anna Arlt",
+        "ittelkannina":"Aninna Kletti",
+        "enidan":"Nadine Pawasserat",
+        "ajrim":"Mirja Bluhm",
+        "ajit":"Tija Schäfer",
+        "ailam":"Malia Rikert",
+        "sitima":"Amitis Roth",
+        "airun":"Nuria Ankenbauer",
+        "inel":"Leni Arlt",
+        "enirual":"Laurine Reiningen",
+        "onuj":"Juno Saeubert",
+        "zil":"Liz Krueger",
+        "kuona":"Anouk Moreno",
+        "ssufotto":"Otto Fuss",
+        "tlranaitsirhc":"Christian Arlt",
+        "naes":"Sean McConnell",
+        "naitsabes":"Sebastian Bertsch",
+        "nitnelav":"Valentin Stark",
+        "luap":"Paul Palmer",
+        "miskam":"Maksim Leontev",
+        "dhaf":"Fahd Ech Cherrade",
+        "salkin":"Niklas Krueger",
+        "oettam":"Matteo Grey",
+        "ekul":"Luke Erhard",
+        "notna":"Anton Palmer",
+        "sittam":"Mattis Arlt",
+        "mik":"Kim Kletti",
+        "dranoel":"Leonard Reininger"
+    }
+
     @app.before_request
     def handle_preflight():
         if request.method == "OPTIONS":
@@ -212,19 +245,20 @@ try:
                 if wk not in stWettkampfTeilnahme:
                     stWettkampfTeilnahme[wk] = []
             for wk, trueOrFalse in data.items():
+                realName = stTeilnahmeUserMap[user] if user in stTeilnahmeUserMap else user
                 if trueOrFalse:
-                    if user in stWettkampfTeilnahme[wk]:
+                    if realName in stWettkampfTeilnahme[wk]:
                         continue
-                    stWettkampfTeilnahme[wk].append(user)
+                    stWettkampfTeilnahme[wk].append(realName)
                     continue
-                while user in stWettkampfTeilnahme[wk]:
-                    stWettkampfTeilnahme[wk].remove(user)
+                while realName in stWettkampfTeilnahme[wk]:
+                    stWettkampfTeilnahme[wk].remove(realName)
             with open(stTeilnahmeFullPath, "w") as f:
                 json.dump(stWettkampfTeilnahme, f, indent = 4)
             out = send_email_with_attachment(
                 "ST Wettkampfsplanung",
                 json.dumps(stWettkampfTeilnahme, indent = 4),
-                explicitToField="rastapopoulis@hotmail.com")
+                explicitToField="stv.schnelllauf@merc-online.de")
             if out:
                 return jsonify({"success": True, "message": "ST Teilnahme aktualisiert"}), 200
             return jsonify({"success": False, "error": "Unbekannt"}), 400
