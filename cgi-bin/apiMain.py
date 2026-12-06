@@ -134,8 +134,17 @@ try:
         to = "office@merc-online.de"
         # if subject == "TAN Anfrage":
         #     to = "tan@merc-online.de"
-        if explicitToField != "" and validEmailHelper(explicitToField):
-            to = explicitToField
+        if explicitToField != "":
+            tempTo = ""
+            for tempExplicitEmail in explicitToField.split(", "):
+                if validEmailHelper(tempExplicitEmail):
+                    if tempTo != "":
+                        tempTo += ", "
+                    tempTo += tempExplicitEmail
+            if tempTo != "":
+                to = tempTo
+        # if explicitToField != "" and validEmailHelper(explicitToField):
+        #     to = explicitToField
         msg['To'] = to
         msg['From'] = "noreply@merc-online.de"
         if validEmailHelper(from_field) and from_field != msg['From'] and from_field != msg['To']:
@@ -258,7 +267,7 @@ try:
             out = send_email_with_attachment(
                 "ST Wettkampfsplanung",
                 json.dumps(stWettkampfTeilnahme, indent = 4),
-                explicitToField="stv.schnelllauf@merc-online.de")
+                explicitToField="stv.schnelllauf@merc-online.de, schnelllauf@merc-online.de, gundigp@web.de")
             if out:
                 return jsonify({"success": True, "message": "ST Teilnahme aktualisiert"}), 200
             return jsonify({"success": False, "error": "Unbekannt"}), 400
