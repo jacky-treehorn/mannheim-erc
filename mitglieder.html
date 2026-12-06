@@ -746,13 +746,13 @@
                 </div>
                 <div class="trainerTimes-row">
                   <div class="trainerTimes-input-group">
-                    <label for="wk1">Wettkampf 1</label>
+                    <label for="wk1">2. D-Pokal + D Meisterschaft Dresden 02.01.2027</label>
                     <div class="trainerTimes-input-wrapper">
                       <input type="checkbox" name="wk1" required />
                     </div>
                   </div>
                   <div class="trainerTimes-input-group">
-                    <label for="wk2">Wettkampf 2</label>
+                    <label for="wk2">StarClass CD-3 Leiden/NED 19.02.2027</label>
                     <div class="trainerTimes-input-wrapper">
                       <input type="checkbox" name="wk2" required />
                     </div>
@@ -760,13 +760,13 @@
                 </div>
                 <div class="trainerTimes-row">
                   <div class="trainerTimes-input-group">
-                    <label for="wk3">Wettkampf 3</label>
+                    <label for="wk3">2. D Cup Soest 27.02.2027</label>
                     <div class="trainerTimes-input-wrapper">
                       <input type="checkbox" name="wk3" required />
                     </div>
                   </div>
                   <div class="trainerTimes-input-group">
-                    <label for="wk4">Wettkampf 4</label>
+                    <label for="wk4">3. D-Cup + D Juniorenmeisterschaft Rostock 13.03.2027</label>
                     <div class="trainerTimes-input-wrapper">
                       <input type="checkbox" name="wk4" required />
                     </div>
@@ -774,13 +774,13 @@
                 </div>
                 <div class="trainerTimes-row">
                   <div class="trainerTimes-input-group">
-                    <label for="wk5">Wettkampf 5</label>
+                    <label for="wk5">Regiocup Luxembourg/LUX 21.03.2027</label>
                     <div class="trainerTimes-input-wrapper">
                       <input type="checkbox" name="wk5" required />
                     </div>
                   </div>
                   <div class="trainerTimes-input-group">
-                    <label for="wk6">Wettkampf 6</label>
+                    <label for="wk6">Easter Tournament Gent/BEL 27.03.2027</label>
                     <div class="trainerTimes-input-wrapper">
                       <input type="checkbox" name="wk6" required />
                     </div>
@@ -788,17 +788,17 @@
                 </div>
                 <div class="trainerTimes-row">
                   <div class="trainerTimes-input-group">
-                    <label for="wk7">Wettkampf 7</label>
+                    <label for="wk7">Speculaas Cup Hasselt/BEL 10.04.2027</label>
                     <div class="trainerTimes-input-wrapper">
                       <input type="checkbox" name="wk7" required />
                     </div>
                   </div>
-                  <div class="trainerTimes-input-group">
+                  <!-- <div class="trainerTimes-input-group">
                     <label for="wk8">Wettkampf 8</label>
                     <div class="trainerTimes-input-wrapper">
                       <input type="checkbox" name="wk8" required />
                     </div>
-                  </div>
+                  </div> -->
                 </div>
               </div>
               <div class="form-footer">
@@ -1567,7 +1567,8 @@
             if (field.type === "checkbox"){
               const value = field.checked;
               const name = field.name;
-              data[name] = value;
+              const label = document.querySelector(`label[for="${CSS.escape(name)}"]`);
+              data[label.textContent.trim()] = value;
             }
           }
           formData.set("data", JSON.stringify(data, null, 2));
@@ -1579,6 +1580,7 @@
           msg.innerText = "Sending...";
 
           try {
+            // console.log(data);
             const response = await fetch(
               "https://merc-online.de/cgi-bin/apiMain.py/api/stWettkampfTeilnahme",
               {
