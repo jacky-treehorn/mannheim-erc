@@ -13,8 +13,11 @@ try:
     from wsgiref.handlers import CGIHandler
 
     LOCK_FILE = os.path.join(os.path.dirname(__file__), "tanList.json.lock")
+    LOCK_FILE_ST = os.path.join(os.path.dirname(__file__), "stTeilnahme.json.lock")
     LOCK_FILE_WAIT_TIME = 5.0
     LOCK_FILE_ERROR_MSG = "Sperrdatei noch belegt!"
+    stTeilnahmeFileName = "stTeilnahme.json"
+    stTeilnahmeFullPath = os.path.join(os.path.dirname(__file__), stTeilnahmeFileName)
     tanListFileName = "tanList.json"
     tanListFullPath = os.path.join(os.path.dirname(__file__), tanListFileName)
     tanDictEmailKey = "tanDictEmailKey"
@@ -28,6 +31,39 @@ try:
     TAN_LIST_RENEWAL_RETAIN_SIZE = 16
     app = Flask(__name__)
     # CORS(app, resources={r"/*": {"origins": "https://merc-online.de"}})
+
+    stTeilnahmeUserMap = {
+        "siri":"Iris Ludwig-Nemeth",
+        "idnug": "Gundi Pawasserat",
+        "tlraanna":"Anna Arlt",
+        "ittelkannina":"Aninna Kletti",
+        "enidan":"Nadine Pawasserat",
+        "ajrim":"Mirja Bluhm",
+        "ajit":"Tija Schäfer",
+        "ailam":"Malia Rikert",
+        "sitima":"Amitis Roth",
+        "airun":"Nuria Ankenbauer",
+        "inel":"Leni Arlt",
+        "enirual":"Laurine Reiningen",
+        "onuj":"Juno Saeubert",
+        "zil":"Liz Krueger",
+        "kuona":"Anouk Moreno",
+        "ssufotto":"Otto Fuss",
+        "tlranaitsirhc":"Christian Arlt",
+        "naes":"Sean McConnell",
+        "naitsabes":"Sebastian Bertsch",
+        "nitnelav":"Valentin Stark",
+        "luap":"Paul Palmer",
+        "miskam":"Maksim Leontev",
+        "dhaf":"Fahd Ech Cherrade",
+        "salkin":"Niklas Krueger",
+        "oettam":"Matteo Grey",
+        "ekul":"Luke Erhard",
+        "notna":"Anton Palmer",
+        "sittam":"Mattis Arlt",
+        "mik":"Kim Kletti",
+        "dranoel":"Leonard Reininger"
+    }
 
     @app.before_request
     def handle_preflight():
@@ -50,6 +86,17 @@ try:
         waitTime = 0.0
         lockObtainedCleanly = True
         while os.path.exists(LOCK_FILE):
+            time.sleep(0.1)
+            waitTime += 0.1
+            if waitTime >= LOCK_FILE_WAIT_TIME:
+                lockObtainedCleanly = False
+                break;
+        return lockObtainedCleanly
+
+    def getStTeilnahmeLockFile() -> bool:
+        waitTime = 0.0
+        lockObtainedCleanly = True
+        while os.path.exists(LOCK_FILE_ST):
             time.sleep(0.1)
             waitTime += 0.1
             if waitTime >= LOCK_FILE_WAIT_TIME:
@@ -87,8 +134,17 @@ try:
         to = "office@merc-online.de"
         # if subject == "TAN Anfrage":
         #     to = "tan@merc-online.de"
-        if explicitToField != "" and validEmailHelper(explicitToField):
-            to = explicitToField
+        if explicitToField != "":
+            tempTo = ""
+            for tempExplicitEmail in explicitToField.split(", "):
+                if validEmailHelper(tempExplicitEmail):
+                    if tempTo != "":
+                        tempTo += ", "
+                    tempTo += tempExplicitEmail
+            if tempTo != "":
+                to = tempTo
+        # if explicitToField != "" and validEmailHelper(explicitToField):
+        #     to = explicitToField
         msg['To'] = to
         msg['From'] = "noreply@merc-online.de"
         if validEmailHelper(from_field) and from_field != msg['From'] and from_field != msg['To']:
@@ -175,6 +231,52 @@ try:
     @app.route('/api/generateNewTanList', methods=["GET"])
     def generateTanList() -> typing.Tuple[typing.Dict[str, typing.Union[str, bool]], int]:
         return _generateTanListAndAssign()
+
+    @app.route('/api/stWettkampfTeilnahme', methods=['POST', 'OPTIONS'])
+    def processStTeilnahme() -> typing.Tuple[typing.Dict[str, typing.Union[str, bool]], int]:
+        lockObtained = getStTeilnahmeLockFile()
+        try:
+            assert lockObtained, LOCK_FILE_ERROR_MSG
+            with open(LOCK_FILE_ST, 'w') as f:
+                f.write("locked")
+            user = request.form.get("user", None)
+            assert user is not None, "Keine Angabe zum Benutzer"
+            assert isinstance(user, str), "'user' muss von Typ string sein"
+            data = request.form.get("data", None)
+            assert data is not None, "Attribut 'data' nicht gefunden"
+            data = json.loads(data)
+            assert isinstance(data, dict), "Umwandlung data in dict fehlgeschlagen"
+            stWettkampfTeilnahme = {}
+            if os.path.exists(stTeilnahmeFullPath):
+                with open(stTeilnahmeFullPath, "r") as f:
+                    stWettkampfTeilnahme = json.load(f)
+            for wk in data.keys():
+                if wk not in stWettkampfTeilnahme:
+                    stWettkampfTeilnahme[wk] = []
+            for wk, trueOrFalse in data.items():
+                realName = stTeilnahmeUserMap[user] if user in stTeilnahmeUserMap else user
+                if trueOrFalse:
+                    if realName in stWettkampfTeilnahme[wk]:
+                        continue
+                    stWettkampfTeilnahme[wk].append(realName)
+                    continue
+                while realName in stWettkampfTeilnahme[wk]:
+                    stWettkampfTeilnahme[wk].remove(realName)
+            with open(stTeilnahmeFullPath, "w") as f:
+                json.dump(stWettkampfTeilnahme, f, indent = 4)
+            out = send_email_with_attachment(
+                "ST Wettkampfsplanung",
+                json.dumps(stWettkampfTeilnahme, indent = 4),
+                explicitToField="stv.schnelllauf@merc-online.de, schnelllauf@merc-online.de, gundigp@web.de")
+            if out:
+                return jsonify({"success": True, "message": "ST Teilnahme aktualisiert"}), 200
+            return jsonify({"success": False, "error": "Unbekannt"}), 400
+        except Exception as e:
+            print(e)
+            return jsonify({"success": False, "error": str(e)}), 500
+        finally:            
+            if os.path.exists(LOCK_FILE_ST):
+                os.remove(LOCK_FILE_ST)
 
     @app.route('/api/submit', methods=['POST', 'OPTIONS'])
     def submit_form() -> typing.Tuple[typing.Dict[str, typing.Union[str, bool]], int]:
