@@ -164,9 +164,33 @@ const wettbewerbeData = [
       <p><span>Platz 13 – Shirley Scheffler</span></p>
       <p><span>Platz 21 – Sophia Solz</span></p>
     `,
+    
     coverImage: "",
     gallery: [
          
+    ],
+  },
+  {
+    id: "DNM 2027",
+    title: "Deutsche Nachwuchsmeisterschaften 2027",
+    date: "24.12.2026",
+    description: `
+      <h4><span>Bei den Deutschen Nachwuchs- und Juniorenmeisterschaften 2027, die vom 10. bis 13. Dezember 2026 in Dortmund stattfanden, setzt der Mannheimer ERC mit zwei Meistertiteln und einer Bronzemedaille ein starkes Zeichen für den Eiskunstlaufstandort Mannheim.</span></h4>
+      <p><span><b> Felix Zeng </b> – Deutscher Juniorenmeister mit 171,96 Punkten</span></p>
+      <p><span><b> Leo Zhou</b> – Platz 3 in der Kategorie Advanced Novice Jungen mit 103,88 Punkten</span></p>
+      <p><span><b> Ani Felicia Maaß / Ilia Trofymov </b> – Deutsche Juniorenmeister im Paarlauf mit 114,87 Punkten</span></p>
+      <p><span> weitere Teilnehmer: </span></p>
+      <p><span> Shirley Scheffler (Advanced Novice Mädchen), Liliana Block (Advanced Novice Mädchen), Sophia Solz (Advanced Novice Mädchen), Maximilian Mild (Advanced Novice Jungen) </span></p>
+
+      <p><span> Wir gratulieren unseren Sportlern und dem gesamten Trainerteam herzlich zu diesen tollen Erfolgen und sind stolz auf eure Leistungen! </span></p>
+    `,
+    
+    coverImage: "images/wettbewerbe/DNM_2027.jpeg",
+    gallery: [
+      "images/wettbewerbe/DNM_Felix.jpeg",
+      "images/wettbewerbe/DNM_Leo.jpeg",
+      "images/wettbewerbe/DNM_Paar.jpeg",
+      "images/wettbewerbe/Paar.jpeg",   
     ],
   },
 ];
