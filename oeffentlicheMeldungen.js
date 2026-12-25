@@ -1,5 +1,27 @@
 const OEFFENTLICHE_MELDUNGEN = [
   {
+    title: "Weihnachtsgrüße vom Vorstand",
+    date: "25.12.2026",
+    url: "",
+    text: `
+      <p>Liebe Mitglieder,</p>
+      <p>zum Jahreswechsel möchten wir die Gelegenheit nutzen, Euch allen von Herzen ein gutes, gesundes und glückliches neues Jahr zu wünschen.</p>
+      <p>Ein ereignisreiches Jahr liegt hinter uns. Wir möchten uns bei allen Mitgliedern herzlich für ihre Treue, ihre Unterstützung und ihr Engagement bedanken. Ein Verein lebt nicht nur von seinen Aktivitäten, sondern vor allem von den Menschen, die ihn mit Leben füllen. Schön, dass Ihr Teil unserer Gemeinschaft seid!</p>
+      <p>Für das neue Jahr wünschen wir Euch und Euren Familien Gesundheit, Zufriedenheit, viele schöne Momente und persönlichen Erfolg. Möge das kommende Jahr viele positive Begegnungen, gemeinsame Erlebnisse und unvergessliche Augenblicke für uns alle bereithalten.</p>
+      <p>Wir freuen uns darauf, auch im neuen Jahr gemeinsam mit Euch unseren Verein weiterzuentwickeln und unser Vereinsleben aktiv zu gestalten.</p>
+      <p>Kommt gut ins neue Jahr – wir freuen uns auf viele schöne gemeinsame Momente!</p>
+      <p>Mit herzlichen Neujahrsgrüssen</p>
+      <p>Euer Vorstand</p>
+      
+      <div class="about-image">
+      <img
+        src="images/WeihnachtsBild2026.jpeg"
+        alt="WeihnachtsBild2026"
+        style="object-fit: scale-down"
+      />
+      </div>`,
+  },
+  {
     title: "Mitgliederversammlung",
     date: "04.11.2026",
     url: "",
