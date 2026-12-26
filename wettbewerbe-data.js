@@ -180,7 +180,7 @@ const wettbewerbeData = [
       <p><span><b> Leo Zhou</b> – Platz 3 in der Kategorie Advanced Novice Jungen mit 103,88 Punkten</span></p>
       <p><span><b> Ani Felicia Maaß / Ilia Trofymov </b> – Deutsche Juniorenmeister im Paarlauf mit 114,87 Punkten</span></p>
       <p><span> weitere Teilnehmer: </span></p>
-      <p><span> Shirley Scheffler (Advanced Novice Mädchen), Liliana Block (Advanced Novice Mädchen), Sophia Solz (Advanced Novice Mädchen), Stella Herzog (Advanced Novice Mädchen), Maximilian Mild (Advanced Novice Jungen) </span></p>
+      <p><span> Shirley Scheffler (Advanced Novice Mädchen), Liliana Bloch (Advanced Novice Mädchen), Sophia Solz (Advanced Novice Mädchen), Stella Herzog (Advanced Novice Mädchen), Maximilian Mild (Advanced Novice Jungen) </span></p>
 
       <p><span> Wir gratulieren unseren Sportlern und dem gesamten Trainerteam herzlich zu diesen tollen Erfolgen und sind stolz auf eure Leistungen! </span></p>
     `,
